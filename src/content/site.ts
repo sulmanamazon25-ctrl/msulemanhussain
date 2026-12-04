@@ -86,12 +86,23 @@ export type Project = {
   year?: number;
 };
 
-export type Ecosystem = {
-  slug: string;
+export type EcosystemLocale = {
   name: string;
   blurb: string;
-  accent: string;
+  seoTitle: string;
+  seoDescription: string;
+  lead: string;
+  points: string[];
   skills: string[];
+  shipped: { slug: string; note: string }[];
+  related: { href: string; label: string }[];
+};
+
+export type Ecosystem = {
+  slug: string;
+  accent: string;
+  en: EcosystemLocale;
+  es: EcosystemLocale;
 };
 
 export type Post = {

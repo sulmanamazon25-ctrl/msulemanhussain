@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CapabilityOverlap } from "@/components/home/CapabilityOverlap";
 import { aiCallingAgents, aiCallingAgentsCopy } from "@/content/ai-calling-agents";
 import { spainMoneyGuides, spainMoneyGuidesCopy } from "@/content/spain-money-guides";
-import { ecosystems } from "@/content/expertise";
+import { ecosystemCopy, ecosystems } from "@/content/expertise";
 import { alternateLanguages, isLocale, localePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -88,22 +88,25 @@ export default async function ExpertisePage({ params }: { params: Promise<{ loca
       <div className="mx-auto max-w-6xl px-4 pb-24 md:px-6">
         <p className="font-mono text-[10px] tracking-[0.2em] text-bone-faint">{dict.expertise.ecosystems}</p>
         <ul className="mt-6 divide-y divide-white/10">
-          {ecosystems.map((e) => (
-            <li key={e.slug} className="py-6">
-              <Link
-                href={lp(`/expertise/${e.slug}`)}
-                className="group flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between"
-              >
-                <span
-                  className="font-display text-2xl font-semibold group-hover:text-phosphor"
-                  style={{ color: e.accent }}
+          {ecosystems.map((e) => {
+            const copy = ecosystemCopy(e, locale);
+            return (
+              <li key={e.slug} className="py-6">
+                <Link
+                  href={lp(`/expertise/${e.slug}`)}
+                  className="group flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between"
                 >
-                  {e.name}
-                </span>
-                <span className="max-w-md text-sm text-bone-dim">{e.blurb}</span>
-              </Link>
-            </li>
-          ))}
+                  <span
+                    className="font-display text-2xl font-semibold group-hover:text-phosphor"
+                    style={{ color: e.accent }}
+                  >
+                    {copy.name}
+                  </span>
+                  <span className="max-w-md text-sm text-bone-dim">{copy.blurb}</span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </>
