@@ -1,17 +1,18 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
+import { ecosystems } from "@/content/expertise";
 import { products } from "@/content/products";
 import { tools } from "@/content/tools";
 import { listComparisons } from "@/lib/comparisons";
 import { locales } from "@/i18n/config";
 
 /** Prefer content dates when present; fall back to a stable deploy marker. */
-const SITE_UPDATED = new Date("2026-08-01");
+const SITE_UPDATED = new Date("2026-12-04");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
 
-  // Indexable hubs only — thin insights/build-log posts & ecosystems are noindex.
+  // Hubs, pillars, and the five expertise practices. Insight and build-log posts stay out until the body is long enough to index.
   const staticPaths: { path: string; priority: number; changeFrequency: "weekly" | "monthly" }[] = [
     { path: "", priority: 1, changeFrequency: "weekly" },
     { path: "/products", priority: 0.9, changeFrequency: "weekly" },
@@ -23,6 +24,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/expertise", priority: 0.8, changeFrequency: "weekly" },
     { path: "/expertise/ai-calling-agents", priority: 0.9, changeFrequency: "weekly" },
     { path: "/expertise/spain-money-guides", priority: 0.9, changeFrequency: "weekly" },
+    ...ecosystems.map((e) => ({
+      path: `/expertise/${e.slug}`,
+      priority: 0.75,
+      changeFrequency: "monthly" as const,
+    })),
     { path: "/build-log", priority: 0.5, changeFrequency: "monthly" },
     { path: "/insights", priority: 0.5, changeFrequency: "monthly" },
     { path: "/about", priority: 0.7, changeFrequency: "monthly" },

@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { capabilityGroups } from "@/content/capabilities";
+import { capabilityGroupsFor } from "@/content/capabilities";
 import { getProduct } from "@/content/products";
 import { useLocale } from "@/i18n/LocaleProvider";
 
 export function CapabilityOverlap() {
   const [active, setActive] = useState(0);
+  const { dict, href, locale } = useLocale();
+  const capabilityGroups = capabilityGroupsFor(locale);
   const group = capabilityGroups[active];
-  const { dict, href } = useLocale();
 
   return (
     <section className="border-y border-white/5 bg-ink-2/50 px-4 py-20 md:px-6 md:py-28">
